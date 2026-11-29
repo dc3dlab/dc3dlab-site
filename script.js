@@ -1,4 +1,3 @@
-
 const products = [
  {id:1,name:'Presépio',category:'Natal',price:60,image:'assets/presepio.jpg',description:'Peça decorativa impressa em 3D.',dimensions:'A confirmar',colors:['Areia','Rosa'],variants:[{name:'Areia',images:['assets/presepio.jpg']},{name:'Rosa',images:['assets/presepio-rosa.jpg']}]},
  {id:2,name:'Porsche GT3',category:'Porta-Chaves',price:130,image:'assets/porsche-gt3.png',description:'Porta-chaves com visual inspirado no Porsche GT3.',dimensions:'A confirmar',colors:[]},
@@ -18,7 +17,8 @@ const products = [
  {id:12,name:'Mascote Botafogo',category:'Mascotes times',price:160,image:'assets/botafogo.jpg',note:'Valor por unidade',description:'Mascote de time impresso em 3D.',dimensions:'A confirmar',colors:[]},
  {id:13,name:'Mascote Vasco',category:'Mascotes times',price:160,image:'assets/vasco.jpg',note:'Valor por unidade',description:'Mascote de time impresso em 3D.',dimensions:'A confirmar',colors:[]},
  {id:14,name:'Produto personalizado',category:'Personalizados',price:null,images:['assets/personalizado-1.jpeg','assets/personalizado-2.jpeg'],image:'assets/personalizado-1.jpeg',note:'Sob orçamento',description:'Conte sua ideia e solicite um orçamento personalizado.',dimensions:'Definidas conforme o projeto',colors:[]},
- {id:15,name:'Kit Natalino',category:'Natal',price:85,image:'assets/kit-natal.jpg',description:'Kit decorativo de Natal com Papai Noel, pinguim e árvore natalina em uma bandeja.',dimensions:'A confirmar',colors:[]}
+ {id:15,name:'Kit Natalino',category:'Natal',price:85,image:'assets/kit-natal.jpg',description:'Kit decorativo de Natal com Papai Noel, pinguim e árvore natalina em uma bandeja.',dimensions:'A confirmar',colors:[]},
+ {id:16,name:'Kit Feliz Natal',category:'Natal',price:70,image:'assets/kit-natal-2.jpg',description:'Kit decorativo de Natal com enfeite Feliz Natal e presente em uma bandeja.',dimensions:'A confirmar',colors:[]}
 ];
 
 // Para ativar um cupom exclusivo, preencha couponCode e discountPercent no produto correspondente.
