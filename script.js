@@ -20,8 +20,9 @@ const products = [
  {id:14,name:'Produto personalizado',category:'Personalizados',price:null,images:['assets/personalizado-1.jpeg','assets/personalizado-2.jpeg'],image:'assets/personalizado-1.jpeg',note:'Sob orçamento',description:'Conte sua ideia e solicite um orçamento personalizado.',dimensions:'Definidas conforme o projeto',colors:[]},
  {id:15,name:'Kit Natalino',category:'Natal',price:85,image:'assets/kit-natal.jpg',description:'Kit decorativo de Natal com Papai Noel, pinguim e árvore natalina em uma bandeja.',dimensions:'A confirmar',colors:[]}
 ];
+
 // Para ativar um cupom exclusivo, preencha couponCode e discountPercent no produto correspondente.
-const categories=['Todos','Natal','Mascotes times','Itens para casa','Artigos Religiosos','Mundo Gamer','Personalizados','Decoração','Porta-Chaves'];
+const categories=['Todos','Natal','Mascotes times','Artigos Religiosos','Itens para casa','Mundo Gamer','Decoração','Porta-Chaves','Personalizados'];
 let active='Todos',cart=[];
 const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const filters=document.querySelector('#filters'),grid=document.querySelector('#products'),search=document.querySelector('#search');
@@ -151,7 +152,10 @@ function renderFilters(){
 
 function renderProducts(){
  const q=search.value.toLocaleLowerCase('pt-BR');
- const list=products.filter(p=>(active==='Todos'||p.category===active)&&p.name.toLocaleLowerCase('pt-BR').includes(q));
+ const categoryPriority={'Natal':0,'Mascotes times':1,'Artigos Religiosos':2,'Personalizados':4};
+ const list=products
+  .filter(p=>(active==='Todos'||p.category===active)&&p.name.toLocaleLowerCase('pt-BR').includes(q))
+  .sort((a,b)=>(categoryPriority[a.category]??3)-(categoryPriority[b.category]??3));
  grid.innerHTML=list.map(p=>`<article class="product product-clickable" data-detail="${p.id}" tabindex="0" role="button" aria-label="Ver detalhes de ${p.name}"><div class="product-image">${p.images?.length>1?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;height:100%;padding:6px;box-sizing:border-box">${p.images.map((src,i)=>`<img src="${src}" alt="${p.name} - exemplo ${i+1}" style="width:100%;height:100%;min-width:0;object-fit:cover;border-radius:8px">`).join('')}</div>`:p.image?`<img src="${p.image}" alt="${p.name}">`:`<span class="placeholder">${p.icon||'✦'}</span>`}</div><div class="product-info"><span class="tag">${p.category}</span><h3>${p.name}</h3><div class="price">${p.price===null?'Sob orçamento':money(p.price)}</div>${p.note?`<small style="color:#a7abb4;margin-top:4px">${p.note}</small>`:''}<div class="product-actions"><button class="add" data-add="${p.id}" type="button">${p.price===null?'Consultar':'Ver detalhes'}</button></div></div></article>`).join('')||'<p class="empty">Nenhum produto encontrado nesta busca.</p>';
  grid.querySelectorAll('[data-detail]').forEach(card=>{
   card.onclick=e=>{if(e.target.closest('[data-add]'))return;openProduct(Number(card.dataset.detail))};
